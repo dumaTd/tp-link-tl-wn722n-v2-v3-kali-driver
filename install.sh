@@ -315,7 +315,7 @@ if ! driver_installed_for_kernel; then
   err "Check: dkms status   and   dmesg | grep -i 8188"
   exit 1
 fi
-ok "DKMS: $(dkms status 2>/dev/null | grep -i '8188eu' | head -n1)"
+ok "DKMS: $(dkms status 2>/dev/null | grep -i '8188eu' | grep -i "$KERNEL" | head -n1)"
 
 # ----------------------------------------------------------------------------
 # 4. Module hygiene — keep the in-kernel drivers out of the way
@@ -436,7 +436,7 @@ echo
 if [[ "$VERIFY_EXIT" -eq 0 ]]; then
   banner_done
   echo
-  ok "Driver:    $(dkms status 2>/dev/null | grep -i '8188eu' | head -n1)"
+  ok "Driver:    $(dkms status 2>/dev/null | grep -i '8188eu' | grep -i "$KERNEL" | head -n1)"
   ok "Interface: ${IFACE:-unknown}"
   ok "Monitor:   OK"
   ok "Injection: $INJ_RESULT"
