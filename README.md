@@ -122,6 +122,29 @@ If you've hit any of these on a TL-WN722N v2/v3, this is the fix:
 - Diagnostics to include in a bug report: `lsusb`, `uname -r`, `dkms status`,
   `dmesg | grep -i 8188`.
 
+## FAQ
+
+**Does the TP-Link TL-WN722N support monitor mode and packet injection?**
+Yes. The v1 (Atheros AR9271) works out of the box; the v2 and v3 (Realtek
+RTL8188EUS) need the `8188eu` driver this script installs, after which both
+monitor mode and injection work.
+
+**What's the difference between TL-WN722N v1, v2 and v3?**
+The v1 uses an Atheros AR9271 chip; the v2 and v3 use a Realtek RTL8188EUS.
+Check with `lsusb` — `2357:010c` is a v2/v3, `0cf3:9271` is a v1.
+
+**Does it work in a VM (VMware / VirtualBox)?**
+Yes, as long as the adapter is passed through to the guest over USB. Build it
+inside the guest with this script.
+
+**Will it keep working after a kernel update?**
+It's installed with DKMS, so it rebuilds for new kernels automatically. If an
+update ever leaves it broken, just run `sudo ./install.sh` again to repair it.
+
+**Is this the Kali driver for the TL-WN722N?**
+It installs Kali's `realtek-rtl8188eus` package when available, and otherwise
+builds the aircrack-ng driver from source — automatically.
+
 ## Uninstall
 
 ```bash
