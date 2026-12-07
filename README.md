@@ -12,6 +12,10 @@ in-kernel drivers don't drive well for wireless auditing.
 
 **Project page:** https://dumatd.github.io/tp-link-tl-wn722n-v2-v3-kali-driver/
 
+## Demo
+
+![Installing the RTL8188EUS (8188eu) driver on the TP-Link TL-WN722N v2/v3 and verifying monitor mode and packet injection](docs/demo.gif)
+
 ## Why this exists
 
 The TL-WN722N is the cheapest, most widely available adapter for Wi-Fi security
