@@ -51,6 +51,15 @@ cd tp-link-tl-wn722n-v2-v3-kali-driver
 sudo ./install.sh
 ```
 
+### Quick install (one-liner)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dumaTd/tp-link-tl-wn722n-v2-v3-kali-driver/main/install.sh | sudo bash
+```
+
+> Convenient, but it runs a remote script as root. If you'd rather read the
+> script before running it (recommended), use the `git clone` method above.
+
 Options:
 
 - `--no-inject-test` — skip the packet-injection test (the monitor-mode check still runs).
