@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP-Link TL-WN722N v2/v3 Monitor Mode &amp; Packet Injection Driver (Kali Linux) — RTL8188EUS / 8188eu</title>
+<meta name="description" content="Fix TP-Link TL-WN722N v2/v3 monitor mode and packet injection on Kali Linux, Debian and Ubuntu. One command installs the RTL8188EUS (8188eu) driver via DKMS, survives kernel updates, and verifies injection.">
+<meta name="keywords" content="TL-WN722N, TL-WN722N v2, TL-WN722N v3, RTL8188EUS, 8188eu, monitor mode, packet injection, Kali Linux, Debian, Ubuntu, aircrack-ng, DKMS, wifi adapter, pentesting, wifi monitor mode not working, Set Mode 8B06">
+<meta name="author" content="dumaTd">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dumatd.github.io/tp-link-tl-wn722n-v2-v3-kali-driver/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="TP-Link TL-WN722N v2/v3 Monitor Mode &amp; Packet Injection Driver (Kali Linux)">
+<meta property="og:description" content="One command to enable monitor mode and packet injection on the TL-WN722N v2/v3 (RTL8188EUS) for Kali, Debian and Ubuntu. Installs the 8188eu driver via DKMS and survives kernel updates.">
+<meta property="og:url" content="https://dumatd.github.io/tp-link-tl-wn722n-v2-v3-kali-driver/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TP-Link TL-WN722N v2/v3 Monitor Mode &amp; Packet Injection Driver (Kali)">
+<meta name="twitter:description" content="Fix monitor mode & injection on the TL-WN722N v2/v3 (RTL8188EUS) with one command on Kali/Debian/Ubuntu.">
+
+<!-- Structured data: SoftwareApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TP-Link TL-WN722N v2/v3 Kali Driver",
+  "operatingSystem": "Linux (Kali, Debian, Ubuntu)",
+  "applicationCategory": "DeveloperApplication",
+  "description": "One-command installer that enables monitor mode and packet injection on the TP-Link TL-WN722N v2/v3 (RTL8188EUS / 8188eu driver) on Kali Linux, Debian and Ubuntu.",
+  "softwareHelp": "https://github.com/dumaTd/tp-link-tl-wn722n-v2-v3-kali-driver",
+  "url": "https://github.com/dumaTd/tp-link-tl-wn722n-v2-v3-kali-driver",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "dumaTd" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+         max-width: 820px; margin: 0 auto; padding: 2rem 1.2rem; line-height: 1.6; }
+  h1 { font-size: 1.7rem; line-height: 1.25; }
+  h2 { margin-top: 2rem; border-bottom: 1px solid #8884; padding-bottom: .3rem; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: #8881; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #8884; padding: .5rem .7rem; text-align: left; }
+  .btn { display: inline-block; background: #2563eb; color: #fff; padding: .6rem 1rem;
+         border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .muted { opacity: .75; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<h1>TP-Link TL-WN722N v2 / v3 — Monitor Mode &amp; Packet Injection Driver for Kali Linux</h1>
+
+<p>One command to make the <strong>TP-Link TL-WN722N v2/v3</strong> (Realtek
+<strong>RTL8188EUS</strong> chipset) work for <strong>monitor mode</strong> and
+<strong>packet injection</strong> on <strong>Kali Linux</strong>, Debian and
+Ubuntu. It installs the <code>8188eu</code> driver via DKMS, removes the
+conflicting in-kernel drivers, rebuilds automatically after kernel updates, and
+verifies the result.</p>
+
+<p>
+  <a class="btn" href="https://github.com/dumaTd/tp-link-tl-wn722n-v2-v3-kali-driver">View on GitHub →</a>
+</p>
+
+<h2>Install</h2>
+<pre><code>git clone https://github.com/dumaTd/tp-link-tl-wn722n-v2-v3-kali-driver
+cd tp-link-tl-wn722n-v2-v3-kali-driver
+sudo ./install.sh</code></pre>
+
+<h2>Which version do I have?</h2>
+<table>
+  <tr><th>Version</th><th>Chipset</th><th>USB ID</th><th>Status</th></tr>
+  <tr><td>v2 / v3</td><td>Realtek RTL8188EUS</td><td><code>2357:010c</code></td><td><strong>Use this driver</strong></td></tr>
+  <tr><td>v1</td><td>Atheros AR9271</td><td><code>0cf3:9271</code></td><td>Works in-kernel</td></tr>
+</table>
+<pre><code>lsusb | grep -i -E '2357:010c|0cf3:9271'</code></pre>
+
+<h2>Common errors this fixes</h2>
+<ul>
+  <li><code>monitor mode: Operation not supported</code></li>
+  <li><code>Error for wireless request "Set Mode" (8B06) : SET failed on device ; Invalid argument</code></li>
+  <li><code>aireplay-ng --test</code> says the card cannot inject</li>
+  <li>Monitor mode worked, then <strong>stopped working after a kernel or system update</strong></li>
+</ul>
+
+<h2>Why the TL-WN722N v2/v3 needs this</h2>
+<p>TP-Link switched the v2/v3 from the Atheros AR9271 (v1) to the Realtek
+RTL8188EUS. The in-kernel <code>rtl8xxxu</code>/<code>r8188eu</code> drivers don't
+provide reliable monitor mode or injection, so you need the <code>8188eu</code>
+driver installed via DKMS and the stock modules blacklisted. This installer does
+all of it, and re-running it repairs the build after a kernel update.</p>
+
+<h2>Verify it works</h2>
+<pre><code>sudo airmon-ng start wlan0
+sudo aireplay-ng --test wlan0mon</code></pre>
+
+<p class="muted">MIT licensed. For authorized testing and your own hardware
+only. &middot; <a href="https://github.com/dumaTd/tp-link-tl-wn722n-v2-v3-kali-driver">github.com/dumaTd/tp-link-tl-wn722n-v2-v3-kali-driver</a></p>
+
+</body>
+</html>
